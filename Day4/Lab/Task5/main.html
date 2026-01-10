@@ -1,0 +1,100 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Course_Lab4.5_marblesAnimation</title>
+
+        <style>
+                html, body {
+                        height: 100%;
+                        margin: 0;
+                }
+
+                body {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                }
+
+                #marbles {
+                        display: flex;
+                        gap: 10px;
+                }
+
+                #marbles img {
+                        width: 50px;
+                        height: 50px;
+                }
+        </style>
+
+
+<body>
+
+        <div id="marbles">
+                <img id = "marble1" src="images/marble1.jpg" alt="marble"/>
+                <img id = "marble2" src="images/marble1.jpg" alt="marble"/>
+                <img id = "marble3" src="images/marble1.jpg" alt="marble"/>
+                <img id = "marble4" src="images/marble1.jpg" alt="marble"/>
+                <img id = "marble5" src="images/marble1.jpg" alt="marble"/>
+        </div>
+
+
+
+
+        <script>
+                let marbles = [];
+                let current = 0;
+
+                for(let i = 0; i < 5; i++) 
+                        marbles[i] = document.getElementById(`marble${i+1}`);
+
+
+
+                        
+                let marblesTimerId = setInterval(moveOrangeMarble, 1000);
+
+
+
+                for (let j = 0; j < marbles.length; j++) {
+                        marbles[j].addEventListener('mouseover', function() {
+
+                                ON(marbles[j]);
+                                OFF(marbles[current]);
+                                current = j;
+                                clearInterval(marblesTimerId);
+                        });
+
+                        marbles[j].addEventListener('mouseout', function() {
+
+                                marblesTimerId = setInterval(moveOrangeMarble, 1000);
+                        });
+                }
+
+
+
+
+                function ON(marble){
+                        marble.src = "images/marble2.jpg";
+                }
+                function OFF(marble){
+                        marble.src = "images/marble1.jpg";
+                }
+
+                function moveOrangeMarble() {
+                        marbles.forEach(marble => OFF(marble));
+
+                        current = (current + 1) % marbles.length;
+
+                        ON(marbles[current]);
+                }
+
+                                
+                
+                
+        </script>
+    
+    
+</body>
+</html>
