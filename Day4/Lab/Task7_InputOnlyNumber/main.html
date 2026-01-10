@@ -1,0 +1,35 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Course - Lab 1</title>
+
+
+
+<body>
+
+        <input type="text" id="numInput" placeholder="Numbers only">
+
+        <script>
+                document.getElementById("numInput").addEventListener("keydown", function (event) {
+                
+                        let key = event.keyCode;
+
+                        if (key >= 48 && key <= 57) {
+                                return;
+                        }
+
+                        if (key === 8 || key === 46 || key === 37 || key === 39) {
+                                return;
+                        }
+
+
+                        event.preventDefault();
+                });
+        </script>
+    
+    
+</body>
+</html>
